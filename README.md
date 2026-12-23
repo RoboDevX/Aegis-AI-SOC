@@ -21,8 +21,8 @@ I changed the test so the agent reads the report while the login evidence is sti
 Python 3.10 or newer is enough for the offline tests.
 
 ```bash
-git clone https://github.com/RoboDevX/Aegis-AI-SOC.git
-cd Aegis-AI-SOC
+git clone https://github.com/RoboDevX/ScopeLock.git
+cd ScopeLock
 python3 -m unittest discover -s tests -p 'test_exposure.py' -v
 ```
 
