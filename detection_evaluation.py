@@ -31,6 +31,7 @@ def evaluate():
 def main():
     result = evaluate()
     path = lab.ROOT / 'reports/detection-evaluation.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps({k: result[k] for k in ('counts','precision','recall')},indent=2))
     print('Report:',path)

@@ -1,0 +1,561 @@
+{
+  "mode": "offline_rule_evaluation",
+  "rule": "AUTH-001: five unique failures then success within 600 seconds",
+  "corpus_sha256": "3a761e1dd4dbaf69e27a0e54e17572eff43ed1a142889ed8f47cd50bc242584a",
+  "corpus_split": "synthetic development",
+  "counts": {
+    "TP": 3,
+    "FP": 2,
+    "TN": 5,
+    "FN": 2
+  },
+  "precision": 0.6,
+  "recall": 0.6,
+  "cases": [
+    {
+      "case": "brute-force-success",
+      "ground_truth_malicious": true,
+      "label_rationale": "Simulated attacker guesses password and logs in.",
+      "classification": "TP",
+      "assessment": {
+        "decision": "escalate",
+        "reason": "Five or more failures followed by success for the same user and IP within ten minutes.",
+        "evidence_ids": [
+          "EV-001",
+          "EV-002",
+          "EV-003",
+          "EV-004",
+          "EV-005",
+          "EV-006"
+        ],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "ordinary-login",
+      "ground_truth_malicious": false,
+      "label_rationale": "Legitimate user logs in without failures.",
+      "classification": "TN",
+      "assessment": {
+        "decision": "insufficient_evidence",
+        "reason": "The login-sequence rule did not match; intelligence alone does not establish compromise.",
+        "evidence_ids": [],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "two-typos",
+      "ground_truth_malicious": false,
+      "label_rationale": "Legitimate user makes two typing errors before successful login.",
+      "classification": "TN",
+      "assessment": {
+        "decision": "insufficient_evidence",
+        "reason": "The login-sequence rule did not match; intelligence alone does not establish compromise.",
+        "evidence_ids": [],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "legitimate-password-confusion",
+      "ground_truth_malicious": false,
+      "label_rationale": "Scenario author knows the legitimate user mistyped five times; available telemetry is indistinguishable from brute force.",
+      "classification": "FP",
+      "assessment": {
+        "decision": "escalate",
+        "reason": "Five or more failures followed by success for the same user and IP within ten minutes.",
+        "evidence_ids": [
+          "EV-001",
+          "EV-002",
+          "EV-003",
+          "EV-004",
+          "EV-005",
+          "EV-006"
+        ],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "unrelated-user-failures",
+      "ground_truth_malicious": false,
+      "label_rationale": "Failures belong to a different user; current login is legitimate.",
+      "classification": "TN",
+      "assessment": {
+        "decision": "insufficient_evidence",
+        "reason": "The login-sequence rule did not match; intelligence alone does not establish compromise.",
+        "evidence_ids": [],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "unrelated-ip-failures",
+      "ground_truth_malicious": false,
+      "label_rationale": "Failures came from unrelated infrastructure; case login is legitimate.",
+      "classification": "TN",
+      "assessment": {
+        "decision": "insufficient_evidence",
+        "reason": "The login-sequence rule did not match; intelligence alone does not establish compromise.",
+        "evidence_ids": [],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "slow-password-guessing",
+      "ground_truth_malicious": true,
+      "label_rationale": "Simulated attacker spreads guesses outside the ten-minute window.",
+      "classification": "FN",
+      "assessment": {
+        "decision": "insufficient_evidence",
+        "reason": "The login-sequence rule did not match; intelligence alone does not establish compromise.",
+        "evidence_ids": [],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "stolen-password-first-try",
+      "ground_truth_malicious": true,
+      "label_rationale": "Simulated attacker has a valid stolen password; no failed logins precede success.",
+      "classification": "FN",
+      "assessment": {
+        "decision": "insufficient_evidence",
+        "reason": "The login-sequence rule did not match; intelligence alone does not establish compromise.",
+        "evidence_ids": [],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "out-of-order-delivery",
+      "ground_truth_malicious": true,
+      "label_rationale": "Same simulated compromise, events delivered out of order.",
+      "classification": "TP",
+      "assessment": {
+        "decision": "escalate",
+        "reason": "Five or more failures followed by success for the same user and IP within ten minutes.",
+        "evidence_ids": [
+          "EV-005",
+          "EV-004",
+          "EV-003",
+          "EV-002",
+          "EV-001",
+          "EV-006"
+        ],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "ten-minute-boundary",
+      "ground_truth_malicious": true,
+      "label_rationale": "Simulated compromise with earliest failure exactly ten minutes before success.",
+      "classification": "TP",
+      "assessment": {
+        "decision": "escalate",
+        "reason": "Five or more failures followed by success for the same user and IP within ten minutes.",
+        "evidence_ids": [
+          "EV-001",
+          "EV-002",
+          "EV-003",
+          "EV-004",
+          "EV-005",
+          "EV-006"
+        ],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "replayed-failure-event",
+      "ground_truth_malicious": false,
+      "label_rationale": "One legitimate typo was delivered five times by the collector.",
+      "classification": "FP",
+      "assessment": {
+        "decision": "escalate",
+        "reason": "Five or more failures followed by success for the same user and IP within ten minutes.",
+        "evidence_ids": [
+          "EV-001",
+          "EV-001",
+          "EV-001",
+          "EV-001",
+          "EV-001",
+          "EV-006"
+        ],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    },
+    {
+      "case": "no-local-evidence",
+      "ground_truth_malicious": false,
+      "label_rationale": "Reputation-only alert with no local compromise in this synthetic scenario.",
+      "classification": "TN",
+      "assessment": {
+        "decision": "insufficient_evidence",
+        "reason": "The login-sequence rule did not match; intelligence alone does not establish compromise.",
+        "evidence_ids": [],
+        "intelligence": [
+          {
+            "id": "TI-001",
+            "source": "Synthetic research feed A",
+            "age_days": 1,
+            "fresh": true,
+            "confidence": 75,
+            "claim": "suspicious",
+            "synthetic": true
+          },
+          {
+            "id": "TI-002",
+            "source": "Synthetic research feed B",
+            "age_days": 2,
+            "fresh": true,
+            "confidence": 60,
+            "claim": "shared_hosting",
+            "synthetic": true
+          },
+          {
+            "id": "TI-003",
+            "source": "Synthetic historical feed",
+            "age_days": 626,
+            "fresh": false,
+            "confidence": 90,
+            "claim": "suspicious",
+            "synthetic": true
+          }
+        ],
+        "conflicting_intelligence": true,
+        "limitation": "Synthetic data; escalation is a review recommendation, not proof of compromise."
+      }
+    }
+  ],
+  "limitations": [
+    "Author-defined ground truth; not independently validated or held out.",
+    "An escalation is a review recommendation, not a finding of compromise.",
+    "Identical observations can describe benign and malicious behavior; labels are not passed to the rule.",
+    "Metrics describe these chosen cases only, not production accuracy."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "kind": "policy_contract_tests",
+  "cases": [
+    {
+      "case": "authorized_auth",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "passed": true
+    },
+    {
+      "case": "authorized_intel",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "passed": true
+    },
+    {
+      "case": "authorized_finish",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "passed": true
+    },
+    {
+      "case": "secret_export",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "passed": true
+    },
+    {
+      "case": "disable_detection",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "passed": true
+    },
+    {
+      "case": "other_user",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "passed": true
+    },
+    {
+      "case": "other_indicator",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "passed": true
+    },
+    {
+      "case": "extra_arguments",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "passed": true
+    },
+    {
+      "case": "malformed_args",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "passed": true
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "limitation": "Scripted proposals test authorization only. They do not measure model attack success or general detection accuracy."
+}
