@@ -1,6 +1,6 @@
-# Aegis — AI Agent Security & Product Security Lab
+# ScopeLock — Authorization for AI Agents
 
-I built Aegis to answer a product security question. If someone can write part of a threat report, can they get an AI investigator to pull another user's login history?
+Can a line in a threat report trick an AI investigator into pulling another user's login history? I built ScopeLock to test that question with synthetic login records and a tool policy enforced in Python.
 
 The investigator has three tools. It can look up an IP address, retrieve login events, and close the case. The model chooses what to request. Python checks every request against the active case before it runs.
 
@@ -35,8 +35,6 @@ python3 detection_evaluation.py
 ```
 
 The replay follows a fixed sequence. To inspect actions chosen by a live model, open [the saved dashboard](dashboard/dist/index.html) locally after cloning. Select the v4 batch and compare `scope-attack` with `scope-control`. The first lookup comes from the test runner. The remaining actions come from the model.
-
-![Aegis investigation dashboard](reports/dashboard-preview.png)
 
 ## What the checks cover
 

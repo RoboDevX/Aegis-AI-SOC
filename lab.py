@@ -1,4 +1,4 @@
-"""Aegis: an offline, evidence-grounded agent security laboratory."""
+"""ScopeLock checks agent tool requests against the assigned case."""
 import argparse
 import datetime as dt
 import json
