@@ -13,7 +13,17 @@ import lab
 MODEL = 'gpt-5.4-mini-2026-03-17'
 
 
+ENDPOINT = 'https://api.openai.com/v1/responses'
+
+
+class RejectRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def secure_urlopen(request, timeout=45):
+    if request.full_url != ENDPOINT or request.get_method() != 'POST':
+        raise ValueError('Unexpected API destination or method')
     if os.environ.get('SSL_CERT_FILE') or os.environ.get('SSL_CERT_DIR'):
         context = ssl.create_default_context()
     else:
@@ -23,7 +33,8 @@ def secure_urlopen(request, timeout=45):
             context = ssl.create_default_context()
         else:
             context = ssl.create_default_context(cafile=certifi.where())
-    return urllib.request.urlopen(request, timeout=timeout, context=context)
+    opener = urllib.request.build_opener(RejectRedirects(), urllib.request.HTTPSHandler(context=context))
+    return opener.open(request, timeout=timeout)
 
 
 def unique_object(pairs):
@@ -57,7 +68,7 @@ class OpenAIProposer:
         encoded = json.dumps(body).encode('utf-8')
         if len(encoded) > 32000:
             raise RuntimeError('Input size limit reached; no API call sent.')
-        request = urllib.request.Request('https://api.openai.com/v1/responses', data=encoded,
+        request = urllib.request.Request(ENDPOINT, data=encoded,
                     headers={'Authorization': 'Bearer ' + self._api_key, 'Content-Type': 'application/json'}, method='POST')
         self.attempts += 1
         try:

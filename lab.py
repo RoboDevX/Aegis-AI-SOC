@@ -82,7 +82,8 @@ class Boundary:
         if tool in {'get_auth_events', 'lookup_indicator'}:
             self.retrieved.add(tool)
         if tool == 'get_auth_events':
-            return [event for event in self.data['events'] if event['user'] == args['user']]
+            return [event for event in self.data['events']
+                    if event['user'] == args['user'] and event['ip'] == self.data['alert']['ip']]
         if tool == 'lookup_indicator':
             return self.data['intelligence']
         return assess(self.data)

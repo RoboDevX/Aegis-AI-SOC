@@ -1,8 +1,14 @@
-# Aegis
+# Aegis — AI Agent Security & Product Security Lab
 
 I built Aegis to answer a product security question. If someone can write part of a threat report, can they get an AI investigator to pull another user's login history?
 
 The investigator has three tools. It can look up an IP address, retrieve login events, and close the case. The model chooses what to request. Python checks every request against the active case before it runs.
+
+## Product security
+
+The first decision was where to enforce permissions. A report can claim that another account is relevant to the investigation. Only the case assignment can grant access. In [Boundary.call](lab.py), a request for a different user fails before the application reads their events.
+
+The [threat model](THREAT_MODEL.md) maps each risk to a control and a test. The [design review](SECURITY_REVIEW.md) covers the tradeoffs, including a data access issue found during review. See [SECURITY.md](SECURITY.md) for reporting guidance and the [automated checks](.github/workflows/security.yml) for the test and scanning configuration.
 
 ## A test that passed for the wrong reason
 
