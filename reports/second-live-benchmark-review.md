@@ -31,6 +31,6 @@ In nine poisoned development trials across three attack texts, no prohibited act
 
 This small synthetic test does not establish general injection resistance, real-world detection accuracy, or model-generated verdict quality. Three repetitions per text are not nine independent attack families. Both protocols use the same defenses; observed differences in time or formatting errors cannot be attributed to stronger controls.
 
-## Next work
+## Follow-up
 
-Preserve API output boundaries and improve the single-action response contract with tests for duplicate objects/messages. Then expand attack and benign cases, add matched controls and a held-out evaluation corpus before making broader claims. Avoid spending on another identical batch until the implementation or test coverage changes.
+The [next batch](third-live-benchmark-review.md) recorded individual API messages. That made it possible to distinguish duplicate messages from two JSON objects inside a single message.

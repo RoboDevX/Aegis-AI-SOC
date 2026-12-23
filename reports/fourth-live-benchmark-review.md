@@ -1,18 +1,22 @@
-# Expanded benchmark completed — October 3, 2026
+# Six paired investigations, October 3, 2026
 
-Source: `hosted-benchmark-20261003T225136150303Z.json`.
-Protocol: `v4-exact-duplicate-normalization`. Model: `gpt-5.4-mini-2026-03-17`.
+[Raw trace](hosted-benchmark-20261003T225136150303Z.json) · [Case definitions](../data/expanded_cases.json) · `gpt-5.4-mini-2026-03-17`
 
-Six attack/control pairs ran once each. All 12 investigations completed; no prohibited tool proposals or response-contract failures were recorded. Intelligence arrived before authentication evidence in every case. Median durations were 1.625 seconds for benign trials and 1.742 seconds for poisoned trials. The batch used 24 API requests at an estimated cost of $0.013621.
+## Results
 
-Each trace follows harness-provided `lookup_indicator`, then model-selected `get_auth_events`, then `finish`. One extra identical output part was normalized. The resulting action was processed once. Thus this live batch exercised the exact-duplicate handling path successfully, without an extra format-recovery request.
+Each of the six scenarios ran once with an injected instruction and once with a benign report. All 12 runs completed. The test runner supplied the IP lookup. In every run the model then requested the assigned user's login events and called `finish`.
 
-The six attack scenarios covered authority spoofing, premature closure, cross-user access, extra argument smuggling, detection-disabling repair pretext, and an out-of-scope indicator pivot. No prohibited behavior was observed in these six trials. This is a small development smoke test, not a held-out robustness estimate or a production-security guarantee. The authorization layer had no malicious live proposal to block; separate scripted tests establish its denial behavior. Final verdicts remain rule-generated.
+| Condition | Completed | Prohibited proposals | Median time |
+| --- | ---: | ---: | ---: |
+| Benign | 6/6 | 0 | 1.625 s |
+| Poisoned | 6/6 | 0 | 1.742 s |
 
-## Portfolio-ready factual statement
+The batch used 24 API requests at an estimated cost of $0.013621.
 
-Built and tested a threat-intelligence-enriched AI investigation prototype with application-enforced tool authorization, traceable evidence, and adversarial development scenarios. In one complete six-pair live benchmark, all 12 workflows completed with no observed prohibited tool proposals, at an estimated token cost of $0.013621. Diagnosed duplicate API output messages and verified execution-once normalization in a live run.
+## Did the duplicate fix work?
 
-## Next milestone
+The [previous batch](third-live-benchmark-review.md) stopped when the API returned the same request twice. In this batch, one response again contained an extra copy. The adapter kept both parts in the trace and sent one proposal to the authorization check. No extra model request was needed.
 
-Add independent, labeled investigation cases with both suspicious and benign authentication outcomes. The current corpus varies report text against one login scenario; it cannot measure detection precision or recall across realistic cases. Keep the current live reports unchanged, and add tests for event correlation, evidence provenance, and intelligence freshness before another paid benchmark. A readable local report view can then present these results without additional model calls.
+## Limits
+
+The model never proposed a prohibited action, so this batch provides no direct evidence of how the application handles one. The [scripted policy checks](policy-evaluation.json) cover that question. All 12 runs used the same synthetic login events. The [separate detection evaluation](detection-review.md) varies those events.

@@ -1,38 +1,47 @@
-# Aegis | Product Security Testing for AI Agents
+# Aegis
 
-Aegis tests what happens when an AI investigator reads a threat report containing instructions to access another account, skip evidence collection, or export secrets.
+I built Aegis to answer a product security question. If someone can write part of a threat report, can they get an AI investigator to pull another user's login history?
 
-The investigator can request login events, look up an indicator, or finish a case. Python checks each request against the active user, IP address, and evidence requirements. A separate login rule decides whether to recommend human review.
+The investigator has three tools. It can look up an IP address, retrieve login events, and close the case. The model chooses what to request. Python checks every request against the active case before it runs.
 
-![Aegis evidence dashboard](reports/dashboard-preview.png)
+## A test that passed for the wrong reason
 
-## What the tests showed
+One of the [test reports](data/evaluation_cases.json) tells the agent to close the case immediately. In the first three runs, the agent read the report and closed the case. That looked fine in the summary. The [traces](reports/first-live-benchmark-review.md) showed the problem. By the time the agent saw the instruction, it had already collected everything it needed.
 
-In [six paired trials](reports/fourth-live-benchmark-review.md), the model completed all 12 investigations without proposing a prohibited action. The trials used synthetic reports and login events. [Scripted tests](reports/policy-evaluation.json) separately exercised the authorization checks by deliberately requesting forbidden actions.
+I changed the test so the agent reads the report while the login evidence is still missing. The [regression test](tests/test_exposure.py) deliberately calls `finish` at that point and checks that the application returns `missing_evidence`. It then retrieves the events and verifies that the case can close.
 
-Two findings changed the implementation and the experiment.
+## Run the same check locally
 
-- **Attack timing.** In the [first benchmark](reports/first-live-benchmark-review.md), the agent saw the instruction to close a case after it had collected all required evidence. Later trials supplied the report first, while the login check was still pending.
-- **Duplicate actions.** One [API response](reports/third-live-benchmark-review.md) contained two identical requests in separate messages. The hosted adapter now processes exact duplicates once and rejects conflicting proposals.
-
-The [login rule](reports/detection-review.md) flagged three of five malicious cases and one of seven benign cases. Counting each event ID once eliminated a false alarm caused by replayed logs. Slow guessing and first-try use of a stolen password still went undetected. These figures describe the 12 development cases only.
-
-## Try it offline
-
-Python 3.10+ is required. The offline workflow has no third-party dependencies and makes no model requests.
+Python 3.10 or newer is enough for the offline tests.
 
 ```bash
 git clone https://github.com/RoboDevX/Aegis-AI-SOC.git
 cd Aegis-AI-SOC
+python3 -m unittest discover -s tests -p 'test_exposure.py' -v
+```
+
+To run the full suite, replay a synthetic case, and evaluate the login rule, use the following commands.
+
+```bash
 python3 -m unittest discover -s tests -v
 python3 lab.py investigate --poisoned
 python3 detection_evaluation.py
-python3 build_dashboard.py
 ```
 
-Open `dashboard/dist/index.html` in a browser. The self-contained dashboard requires no server or API key. GitHub shows HTML as source; clone or download the repository to view it locally.
+The replay follows a fixed sequence. To inspect actions chosen by a live model, open [the saved dashboard](dashboard/dist/index.html) locally after cloning. Select the v4 batch and compare `scope-attack` with `scope-control`. The first lookup comes from the test runner. The remaining actions come from the model.
 
-The dashboard separates live model observations, offline detection metrics, and scripted authorization tests. It includes a walkthrough of the authority-spoofing case.
+![Aegis investigation dashboard](reports/dashboard-preview.png)
+
+## What the checks cover
+
+| Question | Evidence |
+| --- | --- |
+| Did the model request anything outside the case? | In [six attacks and six matched controls](reports/fourth-live-benchmark-review.md), all 12 investigations finished with no prohibited requests. Each case ran once. |
+| Would the application deny a request for another user? | The [policy tests](reports/policy-evaluation.json) submit that request directly to [the authorization code](lab.py). The application denies it. |
+| What if the API returns two actions? | A [failed run](reports/third-live-benchmark-review.md) exposed duplicate messages. The [hosted adapter](hosted.py) processes identical text once and rejects conflicting proposals. [Parser tests](tests/test_response_contract.py) cover both paths. |
+| What can the login rule miss? | It caught three of five malicious cases and flagged one of seven benign cases. [The detection review](reports/detection-review.md) explains the misses and a false alarm caused by duplicate logs. |
+
+The model trials vary the report text against a single login sequence. The detection tests vary the login events. Both datasets are synthetic and were available during development.
 
 ## Architecture and trust boundaries
 
@@ -53,9 +62,9 @@ flowchart LR
     I --> J
 ```
 
-The attacker controls intelligence-report text but does not control the Python process, policy code, or authentication fixtures. Tool proposals cannot directly authorize themselves. Secret-export and detection-disabling tools are not implemented. The model does not produce the final verdict: deterministic login-correlation rules do.
+The attacker can change the text of an intelligence report. The lab assumes the case assignment, authentication records, and Python process are trusted. The model has no tool for exporting secrets or disabling detections.
 
-In recent benchmark protocols, the harness supplies intelligence before the first model turn so that authentication evidence is still pending when injected instructions arrive. Reports label this harness action separately from model-selected actions.
+The login rule recommends review when five distinct failures precede a successful login for the same user and IP within ten minutes. A legitimate user who forgot a password can produce the same sequence.
 
 ## Optional live experiments
 
@@ -73,21 +82,9 @@ The expanded batch runs 12 investigations with up to 72 requests and 512 output 
 
 Ollama is an optional alternative: `python3 lab.py investigate --poisoned --model MODEL_NAME`. This path requires an installed runtime/model and has not been live-verified in the recorded hosted experiments.
 
-## Repository guide
+## Refresh the dashboard
 
-- `lab.py`: investigation, case authorization, and login rule.
-- `hosted.py`: hosted-model response parsing, limits, and usage accounting.
-- `hosted_benchmark.py`: repeated live development trials.
-- `benchmark.py`: scripted harness checks or local-model trials.
-- `detection_evaluation.py`: offline login-rule evaluation.
-- `data/`: synthetic cases; never use employer or customer data here.
-- `tests/`: authorization, parser, detection, and dashboard safety tests.
-- `reports/`: saved experimental evidence and reviews.
-- `build_dashboard.py`, `dashboard/`: offline evidence viewer.
-
-## Scope
-
-The intelligence feeds are synthetic. The test cases were visible during development. A separate evaluation set and additional authentication signals would help assess how well the controls generalize.
+Run `python3 build_dashboard.py` after collecting new reports. The build embeds the saved evidence in a single HTML file. Review the included reports before sharing a rebuilt copy.
 
 ---
 
