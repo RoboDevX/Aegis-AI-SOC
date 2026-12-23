@@ -91,4 +91,4 @@ The intelligence feeds are synthetic. The test cases were visible during develop
 
 ---
 
-Robert Picasio Jr. · Built with AI assistance.
+Robert Picasio Jr. · Built with Codex
